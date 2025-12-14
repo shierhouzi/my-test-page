@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        
+        
+        <style>
+            body {
+                margin: 0;
+            }
+        </style>
+
+        
+
+        <style>
+            
+        </style>
+    </head>
+    <body>
+        <!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>情绪波动与情绪平衡自我评估问卷</title>
+  <style>
+    :root{
+      --bg1:#ffe5f4;
+      --bg2:#e5f0ff;
+      --card:#ffffff;
+      --text:#1f2430;
+      --muted:#5c6577;
+      --border:rgba(31,36,48,.10);
+      --shadow: 0 10px 30px rgba(31,36,48,.10);
+      --btn:#b79cff; /* 淡紫 */
+      --btn-hover:#a98dff;
+      --danger:#d93025;
+      --ok:#188038;
+      --radius:16px;
+      --btn-radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", Arial, sans-serif;
+      color:var(--text);
+      background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      min-height:100vh;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) 14px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{
+      width:100%;
+      max-width: 520px;
+      padding: 18px 0 28px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px 16px;
+      border:1px solid var(--border);
+    }
+    .header{
+      margin-bottom:14px;
+    }
+    .title{
+      font-size:20px;
+      font-weight:800;
+      line-height:1.25;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      font-size:14px;
+      color:var(--muted);
+      margin:0 0 10px 0;
+      line-height:1.5;
+    }
+    .desc{
+      font-size:15px;
+      color:var(--text);
+      margin:0 0 12px 0;
+      line-height:1.6;
+    }
+    .disclaimer{
+      font-size:14px;
+      color:#3d3f55;
+      margin:0;
+      line-height:1.6;
+      padding:12px 12px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(183,156,255,.18) 0%, rgba(229,240,255,.55) 100%);
+      border:1px solid rgba(183,156,255,.28);
+    }
+
+    .step{
+      display:none;
+      animation: fadeIn .18s ease-out;
+    }
+    .step.active{display:block;}
+    @keyframes fadeIn{
+      from{opacity:0; transform: translateY(6px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .field{
+      margin-top: 12px;
+    }
+    label{
+      display:block;
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    input[type="text"]{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px 12px;
+      font-size:16px;
+      outline:none;
+      background:#fff;
+    }
+    input[type="text"]:focus{
+      border-color: rgba(183,156,255,.85);
+      box-shadow: 0 0 0 3px rgba(183,156,255,.22);
+    }
+
+    .btn{
+      width:100%;
+      border:0;
+      background:var(--btn);
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      padding:12px 14px;
+      border-radius:var(--btn-radius);
+      cursor:pointer;
+      margin-top:14px;
+      box-shadow: 0 8px 16px rgba(183,156,255,.35);
+      transition: transform .06s ease, background .15s ease;
+    }
+    .btn:active{transform: scale(.99);}
+    .btn:hover{background:var(--btn-hover);}
+    .btn.secondary{
+      background:#eef0ff;
+      color:#4b4f6a;
+      box-shadow:none;
+      border:1px solid rgba(31,36,48,.10);
+    }
+    .btn.secondary:hover{background:#e6e9ff;}
+    .hint{
+      margin-top:10px;
+      font-size:14px;
+      line-height:1.5;
+      color:var(--danger);
+      display:none;
+    }
+    .hint.show{display:block;}
+    .ok{
+      color:var(--ok);
+    }
+
+    /* 问卷 */
+    .q-list{
+      margin-top:14px;
+    }
+    .q-item{
+      border:1px solid rgba(31,36,48,.08);
+      border-radius:14px;
+      padding:12px 12px;
+      margin-bottom:12px;
+      background: linear-gradient(180deg, rgba(255,229,244,.35) 0%, rgba(229,240,255,.32) 100%);
+    }
+    .q-top{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .q-no{
+      flex:0 0 auto;
+      width:28px;
+      height:28px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(183,156,255,.22);
+      border:1px solid rgba(183,156,255,.38);
+      font-weight:800;
+      font-size:13px;
+      color:#3f3a65;
+    }
+    .q-text{
+      font-size:15px;
+      line-height:1.55;
+      margin:0;
+    }
+    .q-options{
+      display:flex;
+      gap:10px;
+    }
+    .opt{
+      flex:1 1 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid rgba(31,36,48,.10);
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+      min-height:44px;
+    }
+    .opt input{
+      width:18px; height:18px;
+      margin:0;
+      accent-color: var(--btn);
+    }
+    .opt span{
+      font-size:15px;
+      color:var(--text);
+    }
+    .foot{
+      margin-top: 10px;
+    }
+    .small{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.55;
+      margin:10px 0 0 0;
+    }
+    .error-inline{
+      color:var(--danger);
+      font-size:14px;
+      margin-top:10px;
+      display:none;
+    }
+    .error-inline.show{display:block;}
+
+    /* 结果 */
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(183,156,255,.18);
+      border: 1px solid rgba(183,156,255,.35);
+      margin-top:10px;
+      font-weight:800;
+      color:#3f3a65;
+    }
+    .score{
+      font-size:34px;
+      font-weight:900;
+      margin:10px 0 4px 0;
+      letter-spacing:.3px;
+    }
+    .result-text{
+      font-size:15px;
+      line-height:1.65;
+      margin:10px 0 0 0;
+      color:var(--text);
+    }
+    .divider{
+      height:1px;
+      background: rgba(31,36,48,.08);
+      margin:12px 0;
+      border-radius:1px;
+    }
+
+    /* 顶部小工具栏（移动端友好） */
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+      padding:0 2px;
+    }
+    .brand{
+      font-size:13px;
+      color:rgba(31,36,48,.55);
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .chip{
+      font-size:12px;
+      color:rgba(31,36,48,.55);
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(31,36,48,.10);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Self-check · Education only</div>
+      <div class="chip" id="chipStep">步骤 1/3</div>
+    </div>
+
+    <!-- Step 1: 激活码 -->
+    <section class="card step active" id="stepActivation" aria-label="激活码输入页">
+      <div class="header">
+        <h1 class="title" id="t1"></h1>
+        <p class="subtitle" id="st1"></p>
+        <p class="desc" id="d1"></p>
+      </div>
+
+      <div class="field">
+        <label for="codeInput">请输入激活码</label>
+        <input id="codeInput" type="text" inputmode="text" autocomplete="off" placeholder="例如：BM3D-87F5-A92C" />
+        <div class="hint" id="codeHint">激活码不正确，请检查后再试</div>
+      </div>
+
+      <button class="btn" id="btnVerify">验证并开始</button>
+      <p class="small" id="disc1"></p>
+    </section>
+
+    <!-- Step 2: 问卷 -->
+    <section class="card step" id="stepQuiz" aria-label="问卷答题页">
+      <div class="header">
+        <h2 class="title" id="t2"></h2>
+        <p class="subtitle" id="st2"></p>
+        <p class="disclaimer" id="disc2"></p>
+      </div>
+
+      <div class="q-list" id="questionList"></div>
+
+      <div class="foot">
+        <div class="error-inline" id="quizError">请先完成所有题目后再提交。</div>
+        <button class="btn" id="btnSubmit">提交测评</button>
+        <button class="btn secondary" id="btnBack" type="button">返回激活码页</button>
+        <p class="small" id="d2"></p>
+      </div>
+    </section>
+
+    <!-- Step 3: 结果 -->
+    <section class="card step" id="stepResult" aria-label="结果页">
+      <div class="header">
+        <h2 class="title">测评结果</h2>
+        <p class="subtitle" id="resultSubtitle"></p>
+        <div class="badge" id="levelTitle"></div>
+        <div class="score" id="scoreNum">0</div>
+        <div class="divider"></div>
+        <p class="result-text" id="resultText"></p>
+        <p class="disclaimer" style="margin-top:14px" id="disc3"></p>
+      </div>
+
+      <button class="btn" id="btnRetest">重新测试</button>
+      <button class="btn secondary" id="btnRestartAll">更换激活码</button>
+    </section>
+  </div>
+
+  <script>
+    // ===== 激活码：可自行扩展 =====
+    const VALID_CODES = ["BM3D-87F5-A92C", "TEST-1234-ABCD"];
+
+    // ===== 问卷 JSON 配置 =====
+    const CONFIG = {
+      "title": "情绪波动与情绪平衡自我评估问卷",
+      "subtitle": "用于大众自我了解与心理教育参考",
+      "description": "本问卷旨在帮助你回顾和觉察自己在一段时间内的情绪状态、精力变化与行为模式，从而更好地理解情绪波动是否对生活产生影响。请根据你过去一段时间（如最近几个月）的总体情况作答。",
+      "disclaimer": "【重要声明】本评估仅用于心理教育与自我了解，不构成任何医学或心理诊断，也不能替代专业评估或治疗。如果你正在经历强烈而持续的痛苦，或出现自伤、自杀等想法，请立即联系专业心理工作者、精神科医生，或当地的紧急求助热线，及时获得帮助。",
+      "questions": [
+        { "id": 1, "text": "你是否曾出现过一段时间情绪明显高涨、异常兴奋或特别自信的状态？", "score_yes": 1, "score_no": 0 },
+        { "id": 2, "text": "在情绪高涨的阶段，你是否感觉精力特别充沛，即使休息较少也不觉得疲惫？", "score_yes": 1, "score_no": 0 },
+        { "id": 3, "text": "你是否曾有过持续数天或更久的情绪低落、压抑或空虚感？", "score_yes": 1, "score_no": 0 },
+        { "id": 4, "text": "在情绪低落的阶段，你是否对原本感兴趣或重要的事情明显提不起兴趣？", "score_yes": 1, "score_no": 0 },
+        { "id": 5, "text": "你的睡眠是否出现过明显变化，例如明显减少却不困，或明显增多仍感疲惫？", "score_yes": 1, "score_no": 0 },
+        { "id": 6, "text": "你是否经历过作息节律被情绪影响，例如昼夜颠倒或睡眠时间极不规律？", "score_yes": 1, "score_no": 0 },
+        { "id": 7, "text": "在某些阶段，你是否更容易进行冲动消费或事后后悔的决定？", "score_yes": 1, "score_no": 0 },
+        { "id": 8, "text": "你是否在情绪变化时更容易做出冒险、冲动或不计后果的行为？", "score_yes": 1, "score_no": 0 },
+        { "id": 9, "text": "你是否感觉在某些时候说话明显变快，想法一个接一个停不下来？", "score_yes": 1, "score_no": 0 },
+        { "id": 10, "text": "相反地，你是否也经历过思维变慢、反应迟钝或难以集中注意力的阶段？", "score_yes": 1, "score_no": 0 },
+        { "id": 11, "text": "情绪或精力的变化是否曾对你的工作、学习或日常效率产生明显影响？", "score_yes": 1, "score_no": 0 },
+        { "id": 12, "text": "你的情绪波动是否曾引发与家人、朋友或同事之间的紧张或冲突？", "score_yes": 1, "score_no": 0 },
+        { "id": 13, "text": "你是否因为情绪不稳定而刻意回避社交，或感到与他人疏远？", "score_yes": 1, "score_no": 0 }
+      ],
+      "levels": [
+        {
+          "min": 0,
+          "max": 3,
+          "title": "低风险：情绪波动在可理解范围内",
+          "summary": "你的得分显示，情绪和精力的起伏大多处于日常生活中常见且可理解的范围内，情绪变化通常能随环境或休息而恢复，对功能和人际关系的影响相对有限。",
+          "advice": "建议你继续保持对自身情绪的觉察，关注作息、压力管理和情绪调节方式，如规律睡眠、运动和适度表达感受。这有助于维持长期的情绪平衡。"
+        },
+        {
+          "min": 4,
+          "max": 7,
+          "title": "中等风险：存在需要关注的情绪波动",
+          "summary": "你的回答提示，情绪、精力或行为可能在某些阶段出现较明显的波动，并已经在一定程度上影响到生活效率或人际互动，但整体仍具有一定的自我调节空间。",
+          "advice": "你可以尝试记录情绪变化规律，留意诱因与后果，并主动调整生活节奏。如果困扰持续或加重，考虑向心理咨询师或可信赖的专业人士寻求进一步建议。"
+        },
+        {
+          "min": 8,
+          "max": 13,
+          "title": "较高风险：需要尽快寻求专业帮助",
+          "summary": "你的得分表明，情绪和行为波动较为频繁或强烈，可能已经显著影响到睡眠、工作、人际关系或整体生活质量，单靠自我调节可能感到吃力。",
+          "advice": "强烈建议你尽快联系心理咨询师、精神科医生或相关专业机构进行面对面的评估与支持。及早获得帮助，有助于更好地理解自身状态并减轻长期困扰。"
+        }
+      ]
+    };
+
+    // ===== DOM =====
+    const chipStep = document.getElementById('chipStep');
+
+    const stepActivation = document.getElementById('stepActivation');
+    const stepQuiz = document.getElementById('stepQuiz');
+    const stepResult = document.getElementById('stepResult');
+
+    const t1 = document.getElementById('t1');
+    const st1 = document.getElementById('st1');
+    const d1 = document.getElementById('d1');
+    const disc1 = document.getElementById('disc1');
+
+    const t2 = document.getElementById('t2');
+    const st2 = document.getElementById('st2');
+    const d2 = document.getElementById('d2');
+    const disc2 = document.getElementById('disc2');
+
+    const disc3 = document.getElementById('disc3');
+
+    const codeInput = document.getElementById('codeInput');
+    const codeHint = document.getElementById('codeHint');
+    const btnVerify = document.getElementById('btnVerify');
+
+    const questionList = document.getElementById('questionList');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnBack = document.getElementById('btnBack');
+    const quizError = document.getElementById('quizError');
+
+    const levelTitle = document.getElementById('levelTitle');
+    const scoreNum = document.getElementById('scoreNum');
+    const resultText = document.getElementById('resultText');
+    const resultSubtitle = document.getElementById('resultSubtitle');
+    const btnRetest = document.getElementById('btnRetest');
+    const btnRestartAll = document.getElementById('btnRestartAll');
+
+    // ===== 状态 =====
+    let isActivated = false;
+    let answers = {}; // { [id]: 'yes' | 'no' }
+
+    // ===== 初始化文案 =====
+    function initText(){
+      t1.textContent = CONFIG.title;
+      st1.textContent = CONFIG.subtitle;
+      d1.textContent = CONFIG.description;
+      disc1.textContent = CONFIG.disclaimer;
+
+      t2.textContent = CONFIG.title;
+      st2.textContent = CONFIG.subtitle;
+      d2.textContent = CONFIG.description;
+      disc2.textContent = CONFIG.disclaimer;
+
+      disc3.textContent = CONFIG.disclaimer;
+      resultSubtitle.textContent = CONFIG.subtitle;
+    }
+
+    // ===== 切换步骤 =====
+    function showStep(stepIndex){
+      // 1: activation, 2: quiz, 3: result
+      stepActivation.classList.toggle('active', stepIndex === 1);
+      stepQuiz.classList.toggle('active', stepIndex === 2);
+      stepResult.classList.toggle('active', stepIndex === 3);
+      chipStep.textContent = `步骤 ${stepIndex}/3`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== 渲染问卷 =====
+    function renderQuestions(){
+      questionList.innerHTML = '';
+      CONFIG.questions.forEach((q, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'q-item';
+        wrap.setAttribute('data-qid', String(q.id));
+
+        const top = document.createElement('div');
+        top.className = 'q-top';
+
+        const no = document.createElement('div');
+        no.className = 'q-no';
+        no.textContent = String(idx + 1);
+
+        const text = document.createElement('p');
+        text.className = 'q-text';
+        text.textContent = q.text;
+
+        top.appendChild(no);
+        top.appendChild(text);
+
+        const opts = document.createElement('div');
+        opts.className = 'q-options';
+
+        const name = `q_${q.id}`;
+
+        const optYes = document.createElement('label');
+        optYes.className = 'opt';
+        optYes.innerHTML = `
+          <input type="radio" name="${name}" value="yes" />
+          <span>是</span>
+        `;
+
+        const optNo = document.createElement('label');
+        optNo.className = 'opt';
+        optNo.innerHTML = `
+          <input type="radio" name="${name}" value="no" />
+          <span>否</span>
+        `;
+
+        // 恢复选择
+        const saved = answers[q.id];
+        if (saved === 'yes') optYes.querySelector('input').checked = true;
+        if (saved === 'no') optNo.querySelector('input').checked = true;
+
+        // 监听变更
+        optYes.querySelector('input').addEventListener('change', () => {
+          answers[q.id] = 'yes';
+          quizError.classList.remove('show');
+        });
+        optNo.querySelector('input').addEventListener('change', () => {
+          answers[q.id] = 'no';
+          quizError.classList.remove('show');
+        });
+
+        opts.appendChild(optYes);
+        opts.appendChild(optNo);
+
+        wrap.appendChild(top);
+        wrap.appendChild(opts);
+
+        questionList.appendChild(wrap);
+      });
+    }
+
+    // ===== 校验是否全部作答 =====
+    function isAllAnswered(){
+      return CONFIG.questions.every(q => answers[q.id] === 'yes' || answers[q.id] === 'no');
+    }
+
+    // ===== 计算分数 =====
+    function calcScore(){
+      let total = 0;
+      CONFIG.questions.forEach(q => {
+        const a = answers[q.id];
+        if (a === 'yes') total += Number(q.score_yes || 0);
+        else if (a === 'no') total += Number(q.score_no || 0);
+      });
+      return total;
+    }
+
+    // ===== 匹配等级 =====
+    function matchLevel(score){
+      const found = CONFIG.levels.find(l => score >= l.min && score <= l.max);
+      return found || {
+        title: "结果未定义",
+        summary: "未找到对应区间。",
+        advice: "请检查 levels 配置的 min/max 是否覆盖了所有分数范围。"
+      };
+    }
+
+    // ===== 展示结果 =====
+    function showResult(){
+      const score = calcScore();
+      const level = matchLevel(score);
+
+      levelTitle.textContent = level.title;
+      scoreNum.textContent = String(score);
+
+      // summary + advice 合并显示（保持你要求的“summary + advice 文案”）
+      const combined = `${level.summary}\n\n建议：${level.advice}`;
+      resultText.textContent = combined;
+
+      showStep(3);
+    }
+
+    // ===== 清空答题（重新测试：回到问卷页） =====
+    function resetToQuiz(){
+      answers = {};
+      renderQuestions();
+      quizError.classList.remove('show');
+      showStep(2);
+    }
+
+    // ===== 清空全部（更换激活码：回到激活码页） =====
+    function resetAll(){
+      isActivated = false;
+      answers = {};
+      codeInput.value = '';
+      codeHint.classList.remove('show');
+      quizError.classList.remove('show');
+      renderQuestions();
+      showStep(1);
+      codeInput.focus();
+    }
+
+    // ===== 激活码验证 =====
+    function verifyCode(){
+      const code = (codeInput.value || '').trim();
+      const ok = VALID_CODES.includes(code);
+      if(!ok){
+        codeHint.textContent = '激活码不正确，请检查后再试';
+        codeHint.classList.add('show');
+        return;
+      }
+      isActivated = true;
+      codeHint.classList.remove('show');
+      renderQuestions();
+      showStep(2);
+    }
+
+    // ===== 事件绑定 =====
+    btnVerify.addEventListener('click', verifyCode);
+    codeInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') verifyCode();
+    });
+
+    btnSubmit.addEventListener('click', () => {
+      if(!isAllAnswered()){
+        quizError.classList.add('show');
+        // 滚动到第一个未答题
+        const firstUnanswered = CONFIG.questions.find(q => !(answers[q.id] === 'yes' || answers[q.id] === 'no'));
+        if(firstUnanswered){
+          const el = document.querySelector(`[data-qid="${firstUnanswered.id}"]`);
+          if(el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+        }
+        return;
+      }
+      showResult();
+    });
+
+    btnBack.addEventListener('click', () => {
+      // 返回激活码页（不清空激活状态与答案，便于误触返回）
+      showStep(1);
+    });
+
+    btnRetest.addEventListener('click', resetToQuiz);
+    btnRestartAll.addEventListener('click', resetAll);
+
+    // ===== 启动 =====
+    initText();
+    showStep(1);
+    // 初始渲染一次（占位，后续激活后会再次渲染）
+    renderQuestions();
+  </script>
+</body>
+</html>
+
+        <script type="text/javascript"></script>
+    </body>
+</html>
